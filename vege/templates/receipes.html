@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{{ request.user }} <br>
+{{ request.user.first_name }}
+<div class="container" mt-5>
+<form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+    {% csrf_token %}    
+    <nav><a href="{% url 'recycle'%}">Recycle</a></nav>                                                  
+    <h2>Add Receipe</h2>
+    <hr>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label" >Receipe name</label>
+    <input type="text" class="form-control" name="receipe_name">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label" >Receipe description</label>
+    <textarea class="form-control" id="" name="receipe_description"></textarea>
+    </div>
+   <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label" >Receipe image</label>
+    <input type="file" class="form-control" name="receipe_image">
+  </div>
+
+  <button type="submit" class="btn btn-success">Add Receipe</button>
+</form>
+
+
+
+<table class="table" border="2">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Receipe name</th>
+      <th scope="col">Receipe Desc</th>
+      <th scope="col">Image</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    {% for recepie in receipes %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{recepie.receipe_name}}</td>
+      <td>{{recepie.receipe_description}}</td>
+
+      <td>
+        <img src="/media/{{recepie.receipe_image}}" style="height: 100px;" alt="">
+      </td>
+      <td>
+      <a href="/delete_receipe/{{recepie.id}}" class="btn btn-danger">Delete</a>
+      </td>
+    </tr>
+   {% endfor %}
+
+  </tbody>
+</table>
+
+</div>
+
+{% endblock %}

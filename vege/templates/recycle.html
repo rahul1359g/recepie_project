@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% for i in data %}
+<h2>HERE ARE YOUR TASK DETAILS</h2>
+
+    {% for i in data  %}
+        {{i.receipe_name}}
+        {{i.receipe_description}}
+        {{i.receipe_image}} 
+
+    {% endfor %}
+  
+
+{% endfor %}
+
+
+{% endblock %}
